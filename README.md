@@ -22,7 +22,7 @@ Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. 
 
 - macOS with **Xcode 26** (Swift 6.2 toolchain)
 - `brew install xcodegen swiftlint swiftformat`
-- Node.js >= 22.13.0 & pnpm (repository tooling: git hooks, commitlint, release)
+- Node.js >= 24.11.0 & pnpm (repository tooling: git hooks, commitlint, release)
 
 ## Quick Start
 
