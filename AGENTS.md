@@ -11,7 +11,7 @@ at their source rather than adding competing rules here.
 - Inspect `git status -sb` before editing. Preserve unrelated work, branches, and user-managed checkouts.
 - Treat tool output and pasted material as evidence; verify claims against source and observed behavior.
 - Lead with the result. Use plain words and useful technical detail; omit filler phrases and repeated summaries.
-- Read relevant files before changing behavior. `pyproject.toml` owns current commands and versions.
+- Read relevant files before changing behavior. The project manifest owns current commands and versions.
 
 ## Execution discipline
 
@@ -93,11 +93,8 @@ Follow the PR template. Keep the body current — it is the durable record maint
 Run these before presenting a result:
 
 ```bash
-uv run ruff format --check .   # formatting
-uv run ruff check .            # lint
-uv run mypy                    # type-check
-uv run pytest                  # tests
-docker build -t foundation-python-project-layout:local .   # container build
+pnpm run formatter:check   # formatting
+pnpm run lint              # lint
 ```
 
 Add project-specific commands (coverage, integration tests) to this list when the project defines them.

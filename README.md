@@ -1,4 +1,4 @@
-# Project Name 🚀
+# iOS App Template 🚀
 
 <!-- TEMPLATE: Copy parts of this file into your real README.md and replace the placeholders. -->
 
@@ -15,9 +15,7 @@
 
 > **One-line value proposition** — what problem does this solve and who is it for?
 
-[![CI](https://github.com/IQKV/foundation-python-project-layout/actions/workflows/build-python-project.yml/badge.svg)](https://github.com/IQKV/foundation-python-project-layout/actions/workflows/build-python-project.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.13-blue)](https://www.python.org/)
 
 ---
 
@@ -32,42 +30,23 @@ Two or three sentences describing the project:
 
 ## ⚡ Quick Start
 
-```bash
-git clone https://github.com/IQKV/foundation-python-project-layout.git
-cd foundation-python-project-layout
-
-uv sync
-cp .env.example .env
-uv run python -m foundation_python_project_layout
-```
+Describe how to clone the repository, open the project in Xcode, and build and run it.
 
 ## 📖 Usage
 
 Show the simplest useful example, then common scenarios.
 
-```python
-from foundation_python_project_layout.config import get_settings
-
-settings = get_settings()
-```
-
 ## 🏗️ Architecture
 
-Briefly describe the components and how a request flows through them. See
-[docs/architecture/README.md](docs/architecture/README.md) for detail.
+Briefly describe the components and how they fit together.
 
 ## 🔧 Configuration
 
-Document every environment variable (all use the `APP_` prefix) and any config files.
+Document build settings, schemes, and any environment-specific configuration.
 
 ## 🧪 Development
 
-```bash
-uv run ruff format .
-uv run ruff check .
-uv run mypy
-uv run pytest --cov
-```
+Document the local build, test, and formatting commands for this project.
 
 ## 📜 License
 

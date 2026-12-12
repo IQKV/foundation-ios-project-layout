@@ -1,62 +1,20 @@
 ## 📜 Deployment Guide
 
-### Container image
+Describe how this app is built, signed, and distributed.
 
-The `Dockerfile` is a multi-stage build:
+### Build
 
-1. **builder** — resolves dependencies with `uv sync --frozen` into `/app/.venv`
-   (dependency layer is cached separately from `src/`), then installs the project.
-2. **runtime** — copies the virtualenv into a clean `python:3.13-slim` image and
-   runs as the non-root `appuser`.
+Document the build steps, schemes, and required tooling (for example the
+minimum Xcode version).
 
-```bash
-docker build -t iqkv/foundation-python-project-layout:latest .
+### Configuration
 
-docker run --rm -p 8080:8080 \
-  -e APP_ENVIRONMENT=prd \
-  -e APP_LOG_JSON=true \
-  iqkv/foundation-python-project-layout:latest
-```
+Document environment-specific configuration and how it is injected at build time.
 
-### Docker Compose
+### Distribution
 
-```bash
-cp .env.example .env     # optional overrides
-docker compose up --build
-```
-
-`compose.yaml` builds the `runtime` target and publishes port `8080`.
-
-### Configuration in deployed environments
-
-Inject configuration as environment variables (`APP_` prefix). Recommended
-defaults per environment:
-
-| Variable          | prd                |
-| ----------------- | ------------------ |
-| `APP_ENVIRONMENT` | `prd`              |
-| `APP_LOG_JSON`    | `true`             |
-| `APP_LOG_LEVEL`   | `INFO`             |
-
-Never bake secrets or environment-specific values into the image.
-
-### Health probes
-
-| Probe     | Path      | Use                             |
-| --------- | --------- | ------------------------------- |
-| Liveness  | `/health` | Restart the container if failing |
-| Readiness | `/ready`  | Remove from load balancer if failing |
-
-The image also declares a `HEALTHCHECK` that polls `/health`.
+Describe how releases are published (for example App Store or TestFlight).
 
 ### CI/CD
 
-`.github/workflows/build-python-project.yml` runs on pushes to `dev`/`wip` and on
-pull requests to `dev`:
-
-- **quality** — `uv sync --locked`, `ruff format --check`, `ruff check`, `mypy`
-- **test** — `pytest` with coverage (uploaded as an artifact)
-- **docker** — builds the image to verify the container still builds
-
-Extend the `docker` job with a registry login and `push: true` to publish images
-on release tags.
+Describe the workflows under `.github/workflows/` and what each one does.
