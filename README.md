@@ -1,53 +1,85 @@
-# iOS App Template 🚀
+# iOS App Project Layout 🚀
 
-<!-- TEMPLATE: Copy parts of this file into your real README.md and replace the placeholders. -->
+GitHub template for bootstrapping iOS app repositories on the iQ Key Value platform. Provides the standard repository layout — docs skeleton, GitHub community health files, CI workflows, git hooks, and a dev container — with no app source, so you can drop in your Xcode project and start building.
 
-<details>
-  <summary><strong>How to use this template (click to expand)</strong></summary>
+## About
 
-1. Rename the title above to your project name and optionally add a logo below it.
-2. Add badges (CI, tests, coverage, license) under the title.
-3. Fill each section below with your actual project content.
-4. Replace placeholder commands and code blocks with real ones.
-5. Remove this guidance block when you are done.
+This template gives you a production-ready starting point for a new iOS repository:
 
-</details>
+- **Documentation skeleton** — `docs/api`, `docs/architecture`, and `docs/deployment` stubs to fill in as the app grows
+- **GitHub community health files** — code of conduct, contributing, security, support, issue templates, PR template, CODEOWNERS, and issue labels
+- **CI workflows** — commit-message and PR-title checks, plus a Node.js build pipeline for the repository tooling
+- **Git hooks** — Husky + lint-staged run the formatter and linter on every commit, and commitlint enforces Conventional Commits
+- **Dev container** — a ready `.devcontainer` for a consistent development environment
+- **Release tooling** — `release-it` with the conventional-changelog plugin
+- **Agent guidance** — `AGENTS.md` describing the working agreement and quality gates
 
-> **One-line value proposition** — what problem does this solve and who is it for?
+The template intentionally ships **no iOS source** — add your Xcode project, then wire the build workflow to it.
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+## Template Usage
 
----
+1. Click **[Use this template](https://github.com/IQKV/foundation-ios-project-layout/generate)** to create your repository
+2. Run through [scaffolding.md](scaffolding.md) to replace the `foundation-ios-project-layout` / `@iqkv/foundation-ios-project-layout` tokens
+3. Add your Xcode project and wire up the build configuration
+4. Rewrite this `README.md` — use [README.template.md](README.template.md) as the target structure
+5. Delete `scaffolding.md` when you are done
 
-## 🎯 What Is This?
+## Quick Links
 
-Two or three sentences describing the project:
+- [API Documentation](./docs/api/README.md)
+- [Architecture Overview](./docs/architecture/README.md)
+- [Deployment Guide](./docs/deployment/README.md)
+- [Contributing Guidelines](.github/CONTRIBUTING.md)
+- [Scaffolding Guide](scaffolding.md)
 
-- **🎯 Purpose**: what it does (not how)
-- **💡 Key benefit**: why someone should care
-- **✅ Status**: production-ready, experimental, or in development
-- **🔧 Use case**: when to use it
+## Tech Stack
 
-## ⚡ Quick Start
+- Swift / Xcode (app source — bring your own)
+- Node.js >= 22.13.0 & pnpm (repository tooling: git hooks, formatter, linter, release)
+- Husky + lint-staged for git hooks
+- Commitlint (Conventional Commits) + Commitizen
+- oxfmt + Stylelint for formatting and linting
+- release-it + conventional-changelog for releases
+- GitHub Actions for CI
 
-Describe how to clone the repository, open the project in Xcode, and build and run it.
+## Prerequisites
 
-## 📖 Usage
+- macOS with Xcode (to build a Swift app)
+- Node.js >= 22.13.0 & pnpm (git hooks and tooling)
+- Git
 
-Show the simplest useful example, then common scenarios.
+## Quick Start
 
-## 🏗️ Architecture
+```bash
+# Clone the repository (or create one from the template)
+git clone https://github.com/IQKV/foundation-ios-project-layout.git my-ios-app
+cd my-ios-app
 
-Briefly describe the components and how they fit together.
+# Install git hooks and tooling
+pnpm install
 
-## 🔧 Configuration
+# Check formatting and linting
+pnpm run formatter:check
+pnpm run lint
+```
 
-Document build settings, schemes, and any environment-specific configuration.
+## Project Structure
 
-## 🧪 Development
-
-Document the local build, test, and formatting commands for this project.
+```
+.
+├── .devcontainer/      # Dev container definition
+├── .github/            # Workflows, community health files, issue/PR templates
+├── .husky/             # Git hooks
+├── docs/               # API / architecture / deployment documentation stubs
+├── AGENTS.md           # Working agreement and quality gates
+├── scaffolding.md      # Token map for instantiating the template
+└── package.json        # Repository tooling and scripts
+```
 
 ## 📜 License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
+
+## Contributing
+
+Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
