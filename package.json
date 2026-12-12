@@ -2,7 +2,7 @@
   "name": "@iqkv/foundation-ios-project-layout",
   "version": "0.0.0",
   "description": "Provide an optional Git commit hooks.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "scripts": {
     "formatter:check": "oxfmt --check",
     "formatter:write": "oxfmt --write",

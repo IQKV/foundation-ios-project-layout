@@ -15,7 +15,7 @@
 
 > **One-line value proposition** — what problem does this solve and who is it for?
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
@@ -50,4 +50,4 @@ Document the local build, test, and formatting commands for this project.
 
 ## 📜 License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+MIT License — see [LICENSE](LICENSE).
