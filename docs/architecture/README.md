@@ -1,20 +1,24 @@
-## 📜 Architecture Overview
+## 🏗️ Architecture Overview
 
-Describe how the app is structured: the layers, modules, and how data flows
-between them.
+`AppName` is a bare-minimum SwiftUI app: one window, one entry point, one view.
 
 ### Layers
 
-- List the main layers (presentation, domain, data) and their responsibilities.
+- **App** — `AppName/AppNameApp.swift` declares the `@main` entry point and the `WindowGroup`.
+- **Views** — `AppName/ContentView.swift` is the only view in the starter. Add feature views here (one folder per feature) as the app grows.
+- **State** — none yet. Prefer SwiftUI's own `@State` / `@Observable` before reaching for a ViewModel layer.
 
 ### Data flow
 
-Describe how a user action travels through the app.
+A view reads its state directly today. When the app gains a data layer, introduce it
+behind a protocol and inject it through the SwiftUI `Environment`.
 
 ### Testing
 
-Describe the testing strategy and where tests live.
+No test target ships with the starter. Add one (a `Tests` target in `project.yml`)
+when the first non-trivial logic lands, using Swift Testing (`@Test`).
 
 ### Extending
 
-Describe where to add a new feature or module.
+Add a feature as a folder under `AppName/` containing its views (and, when needed, an
+`@Observable` model). Wire it into `ContentView` or a new navigation root.

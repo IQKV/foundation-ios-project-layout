@@ -93,8 +93,14 @@ Follow the PR template. Keep the body current — it is the durable record maint
 Run these before presenting a result:
 
 ```bash
-pnpm run formatter:check   # formatting
-pnpm run lint              # lint
+# Repository tooling (any OS)
+pnpm run formatter:check   # Node tooling formatting (oxfmt)
+pnpm run lint              # Node tooling lint (stylelint)
+
+# Swift app (requires macOS with Xcode 26 — cannot run on Windows/Linux)
+make generate              # regenerate AppName.xcodeproj from project.yml
+make lint                  # swiftlint --strict + swiftformat --lint
+make build                 # xcodebuild build for the iOS Simulator
 ```
 
 Add project-specific commands (coverage, integration tests) to this list when the project defines them.

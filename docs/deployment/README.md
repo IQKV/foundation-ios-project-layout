@@ -1,20 +1,32 @@
 ## 📜 Deployment Guide
 
-Describe how this app is built, signed, and distributed.
-
 ### Build
 
-Document the build steps, schemes, and required tooling (for example the
-minimum Xcode version).
+Requires macOS with Xcode 26.
+
+```bash
+make generate   # xcodegen generate
+make build      # xcodebuild build for the iOS Simulator
+```
+
+Select a signing team (or set `DEVELOPMENT_TEAM`) before building for a device or
+archiving.
 
 ### Configuration
 
-Document environment-specific configuration and how it is injected at build time.
+Build settings live in `project.yml`; edit them there and re-run `make generate`.
+There is no committed `Info.plist` — Xcode generates it from the `INFOPLIST_KEY_*`
+build settings in `project.yml`.
 
 ### Distribution
 
-Describe how releases are published (for example App Store or TestFlight).
+Sign and distribute through Xcode's Organizer (TestFlight / App Store). Add an
+`AppIcon` asset and a `PrivacyInfo.xcprivacy` before submitting.
 
 ### CI/CD
 
-Describe the workflows under `.github/workflows/` and what each one does.
+- `swiftlint.yml` — SwiftLint (strict) on pull requests.
+- `swiftformat.yml` — SwiftFormat `--lint` on macOS.
+- `build-ios-project.yml` — generates the project with XcodeGen and builds it for the iOS Simulator.
+- `check-commit-message.yml`, `check-pr-title.yml` — Conventional Commits and PR titles.
+- `build-nodejs-project.yml` — checks the repository's Node tooling.

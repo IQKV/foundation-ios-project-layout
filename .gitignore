@@ -94,6 +94,30 @@ out/
 /build/
 
 ######################
+# Xcode / Swift
+######################
+# XcodeGen generates the project from project.yml — do not commit it
+*.xcodeproj/
+*.xcworkspace/
+
+# Xcode build output and per-user state
+DerivedData/
+xcuserdata/
+*.xcresult
+*.xccheckout
+*.xcscmblueprint
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.moved-aside
+
+# Swift Package Manager
+.swiftpm/
+Packages/
+Package.resolved
+
+######################
 # Package Files
 ######################
 *.jar

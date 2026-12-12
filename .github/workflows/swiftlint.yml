@@ -1,0 +1,24 @@
+name: SwiftLint
+
+on:
+  push:
+    branches: ["dev", "wip"]
+  pull_request:
+    branches: ["dev"]
+
+permissions:
+  contents: read
+
+jobs:
+  swiftlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run SwiftLint (strict)
+        uses: norio-nomura/action-swiftlint@3.2.1
+        with:
+          args: --strict
+        env:
+          SWIFTLINT: true

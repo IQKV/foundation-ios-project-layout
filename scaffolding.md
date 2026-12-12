@@ -9,10 +9,15 @@ Every token that must be replaced when creating a new project from
 
 The example column uses a hypothetical **acme-app** project.
 
-| Token                                 | Kind            | Example replacement |
-| ------------------------------------- | --------------- | ------------------- |
-| `foundation-ios-project-layout`       | repository name | `acme-app`          |
-| `@iqkv/foundation-ios-project-layout` | package name    | `@iqkv/acme-app`    |
+| Token                                 | Kind                                        | Example replacement |
+| ------------------------------------- | ------------------------------------------- | ------------------- |
+| `foundation-ios-project-layout`       | repository name                             | `acme-app`          |
+| `@iqkv/foundation-ios-project-layout` | package name                                | `@iqkv/acme-app`    |
+| `AppName`                             | Xcode target / Swift module / source folder | `AcmeApp`           |
+| `com.iqkv.AppName`                    | bundle identifier                           | `com.iqkv.acmeapp`  |
+
+`AppName` must be a valid Swift identifier (no hyphens), so it also renames the
+`AppName/` folder and the `AppName/AppNameApp.swift` entry point.
 
 ---
 
@@ -28,28 +33,43 @@ cd acme-app
 ### 2. Global text replacement
 
 ```
-foundation-ios-project-layout  →  acme-app
+foundation-ios-project-layout         →  acme-app
+@iqkv/foundation-ios-project-layout   →  @iqkv/acme-app
+AppName                               →  AcmeApp
+com.iqkv.AppName                      →  com.iqkv.acmeapp
 ```
 
-Common places: `README.md`, `package.json`, `docs/**`, `.github/**`,
+Common places: `README.md`, `package.json`, `project.yml`, `Makefile`,
+`.swiftlint.yml`, `.swiftformat`, `AppName/`, `docs/**`, `.github/**`,
 `.devcontainer/devcontainer.json`, `scaffolding.md`.
 
-### 3. Update `package.json`
+### 3. Rename the app folder and entry point
+
+```bash
+git mv AppName AcmeApp
+git mv AcmeApp/AppNameApp.swift AcmeApp/AcmeAppApp.swift
+```
+
+### 4. Update `package.json`
 
 | Field         | Value                    |
 | ------------- | ------------------------ |
 | `name`        | `@iqkv/acme-app`         |
 | `description` | your project description |
 
-### 4. Verify
+### 5. Verify
+
+On macOS with Xcode 26:
 
 ```bash
 pnpm install
 pnpm run formatter:check
-pnpm run lint
+make generate
+make lint
+make build
 ```
 
-### 5. Delete this file
+### 6. Delete this file
 
 ```bash
 git rm scaffolding.md
@@ -60,8 +80,11 @@ git rm scaffolding.md
 ## Checklist
 
 - [ ] Repository and package renamed
+- [ ] `AppName` token replaced everywhere (including the source folder and entry-point file)
+- [ ] Bundle identifier updated
 - [ ] `package.json` name and description updated
 - [ ] `.devcontainer` updated
+- [ ] `make generate` and `make lint` pass
 - [ ] CI green
 - [ ] `README.md` rewritten
 - [ ] `scaffolding.md` deleted

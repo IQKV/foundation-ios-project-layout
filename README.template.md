@@ -30,23 +30,43 @@ Two or three sentences describing the project:
 
 ## ⚡ Quick Start
 
-Describe how to clone the repository, open the project in Xcode, and build and run it.
+This project is a SwiftUI app built with Xcode 26 (iOS 26, Swift 6 language mode).
+The Xcode project is generated from `project.yml`.
+
+```bash
+# Install repository tooling and hooks
+pnpm install
+brew install xcodegen swiftlint swiftformat
+
+# Generate the Xcode project and open it
+make generate
+open AppName.xcodeproj
+```
+
+Build and run with Xcode (Cmd+R).
 
 ## 📖 Usage
 
-Show the simplest useful example, then common scenarios.
+Describe the app's main flows and where the entry point lives
+(`AppName/AppNameApp.swift` → `ContentView.swift`).
 
 ## 🏗️ Architecture
 
-Briefly describe the components and how they fit together.
+Briefly describe the components and how they fit together. The starter is a single
+SwiftUI view; add feature folders under `AppName/` as it grows.
 
 ## 🔧 Configuration
 
-Document build settings, schemes, and any environment-specific configuration.
+Build settings live in `project.yml`; edit them there and re-run `make generate`.
+There is no committed `Info.plist` — Xcode generates it from `INFOPLIST_KEY_*` settings.
 
 ## 🧪 Development
 
-Document the local build, test, and formatting commands for this project.
+```bash
+make lint     # swiftlint --strict + swiftformat --lint
+make format   # apply SwiftFormat
+make build    # xcodebuild build for the iOS Simulator
+```
 
 ## 📜 License
 

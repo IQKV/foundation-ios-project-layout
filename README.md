@@ -1,52 +1,28 @@
-# iOS App Project Layout 🚀
+# iOS App Starter Kit 🚀
 
-GitHub template for bootstrapping iOS app repositories on the iQ Key Value platform. Provides the standard repository layout — docs skeleton, GitHub community health files, CI workflows, git hooks, and a dev container — with no app source, so you can drop in your Xcode project and start building.
+Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. A bare-minimum app, an XcodeGen project spec, current Swift linting and formatting, and runbooks — with nothing to delete before you start building.
 
 ## About
 
-This template gives you a production-ready starting point for a new iOS repository:
-
-- **Documentation skeleton** — `docs/api`, `docs/architecture`, and `docs/deployment` stubs to fill in as the app grows
-- **GitHub community health files** — code of conduct, contributing, security, support, issue templates, PR template, CODEOWNERS, and issue labels
-- **CI workflows** — commit-message and PR-title checks, plus a Node.js build pipeline for the repository tooling
-- **Git hooks** — Husky + lint-staged run the formatter and linter on every commit, and commitlint enforces Conventional Commits
-- **Dev container** — a ready `.devcontainer` for a consistent development environment
-- **Release tooling** — `release-it` with the conventional-changelog plugin
-- **Agent guidance** — `AGENTS.md` describing the working agreement and quality gates
-
-The template intentionally ships **no iOS source** — add your Xcode project, then wire the build workflow to it.
+- **SwiftUI only**, iOS 26, Swift 6 language mode (Xcode 26 / Swift 6.2 toolchain)
+- **Bare-minimum app** — an `@main` entry point and a single `ContentView`, nothing else
+- **XcodeGen** — `AppName.xcodeproj` is generated from [project.yml](project.yml) and never committed
+- **SwiftLint + SwiftFormat** with a [Makefile](Makefile) and GitHub Actions CI
+- **Repository hygiene** — docs skeleton, community health files, git hooks, dev container, release tooling
+- **Agent guidance** — [AGENTS.md](AGENTS.md) describing the working agreement and quality gates
 
 ## Template Usage
 
 1. Click **[Use this template](https://github.com/IQKV/foundation-ios-project-layout/generate)** to create your repository
-2. Run through [scaffolding.md](scaffolding.md) to replace the `foundation-ios-project-layout` / `@iqkv/foundation-ios-project-layout` tokens
-3. Add your Xcode project and wire up the build configuration
-4. Rewrite this `README.md` — use [README.template.md](README.template.md) as the target structure
-5. Delete `scaffolding.md` when you are done
+2. Run through [scaffolding.md](scaffolding.md) to replace the `foundation-ios-project-layout` and `AppName` tokens
+3. Rewrite this `README.md` — use [README.template.md](README.template.md) as the target structure
+4. Delete `scaffolding.md` when you are done
 
-## Quick Links
+## Requirements
 
-- [API Documentation](./docs/api/README.md)
-- [Architecture Overview](./docs/architecture/README.md)
-- [Deployment Guide](./docs/deployment/README.md)
-- [Contributing Guidelines](.github/CONTRIBUTING.md)
-- [Scaffolding Guide](scaffolding.md)
-
-## Tech Stack
-
-- Swift / Xcode (app source — bring your own)
-- Node.js >= 22.13.0 & pnpm (repository tooling: git hooks, formatter, linter, release)
-- Husky + lint-staged for git hooks
-- Commitlint (Conventional Commits) + Commitizen
-- oxfmt + Stylelint for formatting and linting
-- release-it + conventional-changelog for releases
-- GitHub Actions for CI
-
-## Prerequisites
-
-- macOS with Xcode (to build a Swift app)
-- Node.js >= 22.13.0 & pnpm (git hooks and tooling)
-- Git
+- macOS with **Xcode 26** (Swift 6.2 toolchain)
+- `brew install xcodegen swiftlint swiftformat`
+- Node.js >= 22.13.0 & pnpm (repository tooling: git hooks, commitlint, release)
 
 ## Quick Start
 
@@ -55,31 +31,52 @@ The template intentionally ships **no iOS source** — add your Xcode project, t
 git clone https://github.com/IQKV/foundation-ios-project-layout.git my-ios-app
 cd my-ios-app
 
-# Install git hooks and tooling
+# Install repository tooling (git hooks, commitlint, release)
 pnpm install
 
-# Check formatting and linting
-pnpm run formatter:check
-pnpm run lint
+# Generate the Xcode project from project.yml
+make generate
+open AppName.xcodeproj
 ```
+
+Build and run with Xcode (Cmd+R), or from the command line.
+
+## Runbook
+
+| Task                   | Command            |
+| ---------------------- | ------------------ |
+| Generate the project   | `make generate`    |
+| Lint (as CI does)      | `make lint`        |
+| Auto-format            | `make format`      |
+| Build (iOS Simulator)  | `make build`       |
+| Remove generated files | `make clean`       |
+| Git hooks + tooling    | `pnpm install`     |
+| Release                | `pnpm run release` |
 
 ## Project Structure
 
 ```
 .
-├── .devcontainer/      # Dev container definition
-├── .github/            # Workflows, community health files, issue/PR templates
-├── .husky/             # Git hooks
-├── docs/               # API / architecture / deployment documentation stubs
-├── AGENTS.md           # Working agreement and quality gates
-├── scaffolding.md      # Token map for instantiating the template
-└── package.json        # Repository tooling and scripts
+├── AppName/                  # SwiftUI app source (AppNameApp.swift, ContentView.swift)
+├── project.yml               # XcodeGen spec — the .xcodeproj is generated from this
+├── Makefile                  # generate / lint / format / build
+├── .swiftlint.yml            # SwiftLint rules
+├── .swiftformat              # SwiftFormat rules
+├── .devcontainer/            # Dev container definition
+├── .github/                  # Workflows, community health files, issue/PR templates
+├── .husky/                   # Git hooks
+├── docs/                     # API / architecture / deployment documentation
+├── AGENTS.md                 # Working agreement and quality gates
+└── scaffolding.md            # Token map for instantiating the template
 ```
+
+## Documentation
+
+- [Architecture Overview](docs/architecture/README.md)
+- [Deployment Guide](docs/deployment/README.md)
+- [API](docs/api/README.md)
+- [Contributing Guidelines](.github/CONTRIBUTING.md)
 
 ## 📜 License
 
 MIT License — see [LICENSE](LICENSE).
-
-## Contributing
-
-Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
