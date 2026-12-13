@@ -1,10 +1,11 @@
 ## 🏗️ Architecture Overview
 
-`AppName` is a bare-minimum SwiftUI app: one window, one entry point, one view.
+`AppName` is a bare-minimum SwiftUI app: one window, one entry point, and a thin
+navigation root over a single feature view.
 
 ### Layers
 
-- **App** — `AppName/App/AppNameApp.swift` declares the `@main` entry point and the `WindowGroup`.
+- **App** — `AppName/App/AppNameApp.swift` declares the `@main` entry point and the `WindowGroup`. `AppName/App/RootView.swift` is the navigation root: a `NavigationStack` that hosts the first feature.
 - **Features** — `AppName/Features/Home/HomeView.swift` is the only view in the starter. Add one folder per feature under `AppName/Features/`.
 - **Core** — `AppName/Core/` holds cross-feature building blocks (`DesignSystem/`, `Extensions/`). Both are empty placeholders today.
 - **Resources** — `AppName/Resources/` holds the asset catalog and other bundled resources.

@@ -48,12 +48,13 @@ Build and run with Xcode (Cmd+R).
 ## 📖 Usage
 
 Describe the app's main flows and where the entry point lives
-(`AppName/App/AppNameApp.swift` → `Features/Home/HomeView.swift`).
+(`AppName/App/AppNameApp.swift` → `RootView.swift` → `Features/Home/HomeView.swift`).
 
 ## 🏗️ Architecture
 
-Briefly describe the components and how they fit together. The starter is a single
-SwiftUI view; add feature folders under `AppName/Features/` as it grows.
+Briefly describe the components and how they fit together. The starter is a thin
+`NavigationStack` root over a single SwiftUI view; add feature folders under
+`AppName/Features/` as it grows.
 
 ## 🔧 Configuration
 

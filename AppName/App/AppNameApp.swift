@@ -9,7 +9,7 @@ import SwiftUI
 struct AppNameApp: App {
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RootView()
         }
     }
 }
