@@ -10,5 +10,6 @@ struct RootView: View {
         NavigationStack {
             HomeView()
         }
+        .tint(AppTheme.accent)
     }
 }
