@@ -57,8 +57,15 @@ SwiftUI view; add feature folders under `AppName/Features/` as it grows.
 
 ## 🔧 Configuration
 
-Build settings live in `project.yml`; edit them there and re-run `make generate`.
-There is no committed `Info.plist` — Xcode generates it from `INFOPLIST_KEY_*` settings.
+Build settings live in `project.yml`; per-configuration values live in
+`Config/*.xcconfig`, where `Debug.xcconfig` and `Release.xcconfig` each
+`#include "Shared.xcconfig"`. Edit them and re-run `make generate`.
+
+Values reach the app through `INFOPLIST_KEY_*` settings — `API_BASE_URL` becomes
+`APIBaseURL` in the generated Info.plist, readable with
+`Bundle.main.object(forInfoDictionaryKey: "APIBaseURL")`. There is no committed
+`Info.plist`; Xcode generates it. For compile-time branching, use `#if DEBUG`
+(the Debug configuration sets the `DEBUG` compilation condition).
 
 ## 🧪 Development
 

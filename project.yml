@@ -21,6 +21,15 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
 
+# Per-configuration base settings live in Config/*.xcconfig.
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+
+# Keep the xcconfig files visible in the Xcode navigator (they are not a target source).
+fileGroups:
+  - Config
+
 targets:
   AppName:
     type: application
@@ -37,13 +46,48 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown"
+        # Custom key from Config/*.xcconfig → readable via Bundle.main.
+        INFOPLIST_KEY_APIBaseURL: "$(API_BASE_URL)"
         CODE_SIGN_STYLE: Automatic
+
+  AppNameTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppNameTests
+    dependencies:
+      - target: AppName
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iqkv.AppNameTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AppName.app/AppName"
+
+  AppNameUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: AppNameUITests
+    dependencies:
+      - target: AppName
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iqkv.AppNameUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: AppName
 
 schemes:
   AppName:
     build:
       targets:
         AppName: all
+        AppNameTests: [test]
+        AppNameUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - AppNameTests
+        - AppNameUITests
     run:
       config: Debug
     profile:

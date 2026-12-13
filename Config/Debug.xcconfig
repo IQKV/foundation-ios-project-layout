@@ -1,0 +1,4 @@
+#include "Shared.xcconfig"
+
+// Debug talks to the development API.
+API_BASE_URL = https:/$()/api.dev.example.com

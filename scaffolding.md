@@ -17,9 +17,9 @@ The example column uses a hypothetical **acme-app** project.
 | `com.iqkv.AppName`                    | bundle identifier                           | `com.iqkv.acmeapp`  |
 
 `AppName` must be a valid Swift identifier (no hyphens), so it also renames the
-`AppName/` folder and the `AppName/App/AppNameApp.swift` entry point. The inner
-layout (`App/`, `Core/`, `Features/`, `Resources/`) is fixed — only the leaf files
-carry the token.
+`AppName/` source folder, the `AppNameTests/` and `AppNameUITests/` test folders,
+and the `AppName/App/AppNameApp.swift` entry point. The inner layout (`App/`,
+`Core/`, `Features/`, `Resources/`) is fixed — only the leaf files carry the token.
 
 ---
 
@@ -49,6 +49,8 @@ Common places: `README.md`, `package.json`, `project.yml`, `Makefile`,
 
 ```bash
 git mv AppName AcmeApp
+git mv AppNameTests AcmeAppTests
+git mv AppNameUITests AcmeAppUITests
 git mv AcmeApp/App/AppNameApp.swift AcmeApp/App/AcmeAppApp.swift
 ```
 
@@ -82,7 +84,7 @@ git rm scaffolding.md
 ## Checklist
 
 - [ ] Repository and package renamed
-- [ ] `AppName` token replaced everywhere (including the source folder and entry-point file)
+- [ ] `AppName` token replaced everywhere (including the source folder, test folders, and entry-point file)
 - [ ] Bundle identifier updated
 - [ ] `package.json` name and description updated
 - [ ] `.devcontainer` updated

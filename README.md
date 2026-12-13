@@ -62,6 +62,9 @@ Build and run with Xcode (Cmd+R), or from the command line.
 │   ├── Core/                 # cross-feature building blocks
 │   ├── Features/             # one folder per feature (Home)
 │   └── Resources/            # asset catalogs and bundled resources
+├── AppNameTests/             # unit tests (XCTest)
+├── AppNameUITests/           # UI tests (XCUITest)
+├── Config/                   # Debug / Release xcconfig
 ├── project.yml               # XcodeGen spec — the .xcodeproj is generated from this
 ├── Makefile                  # generate / lint / format / build
 ├── .swiftlint.yml            # SwiftLint rules

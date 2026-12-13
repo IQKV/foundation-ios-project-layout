@@ -17,8 +17,13 @@ behind a protocol and inject it through the SwiftUI `Environment`.
 
 ### Testing
 
-No test target ships with the starter. Add one (a `Tests` target in `project.yml`)
-when the first non-trivial logic lands, using Swift Testing (`@Test`).
+The starter ships two test targets, each with a single smoke test:
+
+- `AppNameTests` (`bundle.unit-test`) — unit tests, e.g. `@testable import AppName`.
+- `AppNameUITests` (`bundle.ui-testing`) — UI tests driving `XCUIApplication`.
+
+Both are wired into the `AppName` scheme's Test action (Cmd+U). Add more tests as
+the app grows; switch to Swift Testing (`@Test`) if you prefer it.
 
 ### Extending
 
