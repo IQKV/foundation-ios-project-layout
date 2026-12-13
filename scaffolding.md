@@ -17,7 +17,9 @@ The example column uses a hypothetical **acme-app** project.
 | `com.iqkv.AppName`                    | bundle identifier                           | `com.iqkv.acmeapp`  |
 
 `AppName` must be a valid Swift identifier (no hyphens), so it also renames the
-`AppName/` folder and the `AppName/AppNameApp.swift` entry point.
+`AppName/` folder and the `AppName/App/AppNameApp.swift` entry point. The inner
+layout (`App/`, `Core/`, `Features/`, `Resources/`) is fixed — only the leaf files
+carry the token.
 
 ---
 
@@ -47,7 +49,7 @@ Common places: `README.md`, `package.json`, `project.yml`, `Makefile`,
 
 ```bash
 git mv AppName AcmeApp
-git mv AcmeApp/AppNameApp.swift AcmeApp/AcmeAppApp.swift
+git mv AcmeApp/App/AppNameApp.swift AcmeApp/App/AcmeAppApp.swift
 ```
 
 ### 4. Update `package.json`

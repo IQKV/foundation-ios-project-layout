@@ -4,8 +4,10 @@
 
 ### Layers
 
-- **App** — `AppName/AppNameApp.swift` declares the `@main` entry point and the `WindowGroup`.
-- **Views** — `AppName/ContentView.swift` is the only view in the starter. Add feature views here (one folder per feature) as the app grows.
+- **App** — `AppName/App/AppNameApp.swift` declares the `@main` entry point and the `WindowGroup`.
+- **Features** — `AppName/Features/Home/HomeView.swift` is the only view in the starter. Add one folder per feature under `AppName/Features/`.
+- **Core** — `AppName/Core/` holds cross-feature building blocks (`DesignSystem/`, `Extensions/`). Both are empty placeholders today.
+- **Resources** — `AppName/Resources/` holds the asset catalog and other bundled resources.
 - **State** — none yet. Prefer SwiftUI's own `@State` / `@Observable` before reaching for a ViewModel layer.
 
 ### Data flow
@@ -20,5 +22,5 @@ when the first non-trivial logic lands, using Swift Testing (`@Test`).
 
 ### Extending
 
-Add a feature as a folder under `AppName/` containing its views (and, when needed, an
-`@Observable` model). Wire it into `ContentView` or a new navigation root.
+Add a feature as a folder under `AppName/Features/` containing its views (and, when
+needed, an `@Observable` model). Wire it into `HomeView` or a new navigation root.

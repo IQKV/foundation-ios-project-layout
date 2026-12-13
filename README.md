@@ -5,7 +5,7 @@ Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. 
 ## About
 
 - **SwiftUI only**, iOS 26, Swift 6 language mode (Xcode 26 / Swift 6.2 toolchain)
-- **Bare-minimum app** — an `@main` entry point and a single `ContentView`, nothing else
+- **Bare-minimum app** — an `@main` entry point and a single `HomeView`, nothing else
 - **XcodeGen** — `AppName.xcodeproj` is generated from [project.yml](project.yml) and never committed
 - **SwiftLint + SwiftFormat** with a [Makefile](Makefile) and GitHub Actions CI
 - **Repository hygiene** — docs skeleton, community health files, git hooks, dev container, release tooling
@@ -57,7 +57,11 @@ Build and run with Xcode (Cmd+R), or from the command line.
 
 ```
 .
-├── AppName/                  # SwiftUI app source (AppNameApp.swift, ContentView.swift)
+├── AppName/                  # SwiftUI app source
+│   ├── App/                  # @main entry point (AppNameApp.swift)
+│   ├── Core/                 # cross-feature building blocks
+│   ├── Features/             # one folder per feature (Home)
+│   └── Resources/            # asset catalogs and bundled resources
 ├── project.yml               # XcodeGen spec — the .xcodeproj is generated from this
 ├── Makefile                  # generate / lint / format / build
 ├── .swiftlint.yml            # SwiftLint rules
