@@ -20,8 +20,9 @@ build settings in `project.yml`.
 
 ### Distribution
 
-Sign and distribute through Xcode's Organizer (TestFlight / App Store). Add an
-`AppIcon` asset and a `PrivacyInfo.xcprivacy` before submitting.
+Sign and distribute through Xcode's Organizer (TestFlight / App Store). Drop a
+1024×1024 PNG into the empty `AppIcon` set in `AppName/Resources/Assets.xcassets`
+and add a `PrivacyInfo.xcprivacy` before submitting.
 
 ### CI/CD
 
