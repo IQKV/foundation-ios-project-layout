@@ -1,0 +1,4 @@
+#include "Shared.xcconfig"
+
+// Staging talks to the staging API.
+API_BASE_URL = https:/$()/api.staging.example.com

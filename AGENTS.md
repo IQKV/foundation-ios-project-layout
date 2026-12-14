@@ -101,6 +101,7 @@ pnpm run lint              # Node tooling lint (stylelint)
 make generate              # regenerate AppName.xcodeproj from project.yml
 make lint                  # swiftlint --strict + swiftformat --lint
 make build                 # xcodebuild build for the iOS Simulator
+make test                  # xcodebuild test (unit + UI) on the iOS Simulator
 ```
 
 Add project-specific commands (coverage, integration tests) to this list when the project defines them.

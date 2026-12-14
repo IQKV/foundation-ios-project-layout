@@ -49,6 +49,7 @@ Build and run with Xcode (Cmd+R), or from the command line.
 | Lint (as CI does)      | `make lint`        |
 | Auto-format            | `make format`      |
 | Build (iOS Simulator)  | `make build`       |
+| Run tests              | `make test`        |
 | Remove generated files | `make clean`       |
 | Git hooks + tooling    | `pnpm install`     |
 | Release                | `pnpm run release` |
@@ -64,9 +65,9 @@ Build and run with Xcode (Cmd+R), or from the command line.
 │   └── Resources/            # asset catalogs and bundled resources
 ├── AppNameTests/             # unit tests (XCTest)
 ├── AppNameUITests/           # UI tests (XCUITest)
-├── Config/                   # Debug / Release xcconfig
+├── Config/                   # Debug / Staging / Release xcconfig
 ├── project.yml               # XcodeGen spec — the .xcodeproj is generated from this
-├── Makefile                  # generate / lint / format / build
+├── Makefile                  # generate / lint / format / build / test
 ├── .swiftlint.yml            # SwiftLint rules
 ├── .swiftformat              # SwiftFormat rules
 ├── .devcontainer/            # Dev container definition

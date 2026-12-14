@@ -59,14 +59,16 @@ Briefly describe the components and how they fit together. The starter is a thin
 ## 🔧 Configuration
 
 Build settings live in `project.yml`; per-configuration values live in
-`Config/*.xcconfig`, where `Debug.xcconfig` and `Release.xcconfig` each
-`#include "Shared.xcconfig"`. Edit them and re-run `make generate`.
+`Config/*.xcconfig`, where `Debug.xcconfig`, `Staging.xcconfig` and
+`Release.xcconfig` each `#include "Shared.xcconfig"`. The `configs:` map gives
+`Staging` the `release` build type, so it is optimized like Release and differs
+only in its API URL. Edit them and re-run `make generate`.
 
 Values reach the app through `INFOPLIST_KEY_*` settings — `API_BASE_URL` becomes
-`APIBaseURL` in the generated Info.plist, readable with
-`Bundle.main.object(forInfoDictionaryKey: "APIBaseURL")`. There is no committed
-`Info.plist`; Xcode generates it. For compile-time branching, use `#if DEBUG`
-(the Debug configuration sets the `DEBUG` compilation condition).
+`APIBaseURL` in the generated Info.plist, read with `Bundle.main.apiBaseURL`
+(`Core/Extensions/Bundle+APIBaseURL.swift`). There is no committed `Info.plist`;
+Xcode generates it. For compile-time branching, use `#if DEBUG` (only the Debug
+configuration sets the `DEBUG` compilation condition).
 
 ## 🧪 Development
 
@@ -74,6 +76,7 @@ Values reach the app through `INFOPLIST_KEY_*` settings — `API_BASE_URL` becom
 make lint     # swiftlint --strict + swiftformat --lint
 make format   # apply SwiftFormat
 make build    # xcodebuild build for the iOS Simulator
+make test     # xcodebuild test (unit + UI) on the iOS Simulator
 ```
 
 ## 📜 License

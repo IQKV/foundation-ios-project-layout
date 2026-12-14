@@ -7,7 +7,7 @@ navigation root over a single feature view.
 
 - **App** — `AppName/App/AppNameApp.swift` declares the `@main` entry point and the `WindowGroup`. `AppName/App/RootView.swift` is the navigation root: a `NavigationStack` that hosts the first feature.
 - **Features** — `AppName/Features/Home/HomeView.swift` is the only view in the starter. Add one folder per feature under `AppName/Features/`.
-- **Core** — `AppName/Core/` holds cross-feature building blocks. `DesignSystem/AppTheme.swift` seeds the design tokens (`accent`); `Extensions/` is still an empty placeholder.
+- **Core** — `AppName/Core/` holds cross-feature building blocks. `DesignSystem/AppTheme.swift` seeds the design tokens (`accent`); `Extensions/Bundle+APIBaseURL.swift` reads the API base URL configured per build configuration.
 - **Resources** — `AppName/Resources/` holds the asset catalog and other bundled resources.
 - **State** — none yet. Prefer SwiftUI's own `@State` / `@Observable` before reaching for a ViewModel layer.
 

@@ -71,6 +71,7 @@ pnpm run formatter:check
 make generate
 make lint
 make build
+make test
 ```
 
 ### 6. Delete this file
@@ -88,7 +89,7 @@ git rm scaffolding.md
 - [ ] Bundle identifier updated
 - [ ] `package.json` name and description updated
 - [ ] `.devcontainer` updated
-- [ ] `make generate` and `make lint` pass
+- [ ] `make generate`, `make lint` and `make test` pass
 - [ ] CI green
 - [ ] `README.md` rewritten
 - [ ] `scaffolding.md` deleted

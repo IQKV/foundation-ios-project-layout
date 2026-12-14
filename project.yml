@@ -21,9 +21,16 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
 
+# Config → build type; Staging is release-like (optimized, TestFlight-ready).
+configs:
+  Debug: debug
+  Staging: release
+  Release: release
+
 # Per-configuration base settings live in Config/*.xcconfig.
 configFiles:
   Debug: Config/Debug.xcconfig
+  Staging: Config/Staging.xcconfig
   Release: Config/Release.xcconfig
 
 # Keep the xcconfig files visible in the Xcode navigator (they are not a target source).
