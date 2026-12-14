@@ -64,6 +64,11 @@ Build settings live in `project.yml`; per-configuration values live in
 `Staging` the `release` build type, so it is optimized like Release and differs
 only in its API URL. Edit them and re-run `make generate`.
 
+The `AppName` scheme runs and archives Debug and Release; the `AppName Staging`
+scheme does the same for Staging. Staging carries a `.staging` bundle-id suffix
+and the "AppName Staging" display name, so it installs next to the production
+build.
+
 Values reach the app through `INFOPLIST_KEY_*` settings — `API_BASE_URL` becomes
 `APIBaseURL` in the generated Info.plist, read with `Bundle.main.apiBaseURL`
 (`Core/Extensions/Bundle+APIBaseURL.swift`). There is no committed `Info.plist`;

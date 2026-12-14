@@ -56,6 +56,11 @@ targets:
         # Custom key from Config/*.xcconfig → readable via Bundle.main.
         INFOPLIST_KEY_APIBaseURL: "$(API_BASE_URL)"
         CODE_SIGN_STYLE: Automatic
+      # Staging installs next to the production build and is easy to tell apart.
+      configs:
+        Staging:
+          PRODUCT_BUNDLE_IDENTIFIER: com.iqkv.AppName.staging
+          INFOPLIST_KEY_CFBundleDisplayName: AppName Staging
 
   AppNameTests:
     type: bundle.unit-test
@@ -103,3 +108,25 @@ schemes:
       config: Debug
     archive:
       config: Release
+
+  # Run and archive Staging without editing the AppName scheme by hand.
+  AppName Staging:
+    build:
+      targets:
+        AppName: all
+        AppNameTests: [test]
+        AppNameUITests: [test]
+    test:
+      # Staging is release-like, so @testable import needs the Debug configuration.
+      config: Debug
+      targets:
+        - AppNameTests
+        - AppNameUITests
+    run:
+      config: Staging
+    profile:
+      config: Staging
+    analyze:
+      config: Staging
+    archive:
+      config: Staging

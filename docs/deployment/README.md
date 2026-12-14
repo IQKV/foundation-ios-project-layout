@@ -20,9 +20,11 @@ build settings in `project.yml`.
 
 ### Distribution
 
-Sign and distribute through Xcode's Organizer (TestFlight / App Store). Drop a
-1024×1024 PNG into the empty `AppIcon` set in `AppName/Resources/Assets.xcassets`
-and add a `PrivacyInfo.xcprivacy` before submitting.
+Sign and distribute through Xcode's Organizer (TestFlight / App Store). Archive
+the `AppName Staging` scheme for staging builds (`com.iqkv.AppName.staging`);
+`com.iqkv.AppName` stays the production identifier. Drop a 1024×1024 PNG into the
+empty `AppIcon` set in `AppName/Resources/Assets.xcassets` and add a
+`PrivacyInfo.xcprivacy` before submitting.
 
 ### CI/CD
 
