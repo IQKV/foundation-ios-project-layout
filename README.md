@@ -1,4 +1,6 @@
-# iOS App Starter Kit 🚀
+# iOS App Starter Kit
+
+[![License](https://img.shields.io/github/license/IQKV/foundation-ios-project-layout?style=flat-square)](LICENSE)
 
 Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. A bare-minimum app, an XcodeGen project spec, current Swift linting and formatting, and runbooks — with nothing to delete before you start building.
 
@@ -18,7 +20,15 @@ Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. 
 3. Rewrite this `README.md` — use [README.template.md](README.template.md) as the target structure
 4. Delete `scaffolding.md` when you are done
 
-## Requirements
+## Tech Stack
+
+- SwiftUI, iOS 26, Swift 6 language mode
+- Xcode 26 / Swift 6.2 toolchain
+- XcodeGen for project generation
+- SwiftLint + SwiftFormat for linting and formatting
+- Node.js & pnpm for repository tooling (git hooks, commitlint, release)
+
+## Prerequisites
 
 - macOS with **Xcode 26** (Swift 6.2 toolchain)
 - `brew install xcodegen swiftlint swiftformat`
@@ -85,6 +95,29 @@ Build and run with Xcode (Cmd+R), or from the command line.
 - [API](docs/api/README.md)
 - [Contributing Guidelines](.github/CONTRIBUTING.md)
 
-## 📜 License
+## Branch Strategy
 
-MIT License — see [LICENSE](LICENSE).
+> **Template note:** This is the default strategy shipped with the template. Replace it with whatever model fits your team (Gitflow, GitHub Flow, environment branches, etc.) — update branch names, CI triggers, and protection rules to match.
+
+This template uses **scaled trunk-based development**:
+
+- `dev` is the trunk — always stable and deployable
+- Short-lived feature/bugfix branches merge into `dev` via pull request
+- Releases are cut from `dev` as annotated tags (`v1.2.0`) — no separate release branch
+
+```
+dev  ← trunk
+├── feature/*
+├── bugfix/*
+├── improvement/*
+├── hotfix/*
+└── rfc/*
+```
+
+## Contributing
+
+Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

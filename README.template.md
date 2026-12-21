@@ -1,37 +1,33 @@
-# Project Name 🚀
+# Project Name
 
-<!-- TEMPLATE: This README.template.md is a starter template. Copy parts into your real README.md and replace placeholders. -->
+<!-- Replace the title above with your app name. Optionally add one quiet badge line:
+[![License](https://img.shields.io/github/license/ORG/REPO?style=flat-square)](LICENSE) -->
 
-<details>
-  <summary><strong>How to use this template (click to expand)</strong></summary>
+Short description of what this app does and who it is for.
 
-1. Rename the title above to your project name and optionally add a logo below it.
-2. Add badges (CI, tests, coverage, license) under the title.
-3. Fill each section below with your actual project content.
-4. Replace placeholder commands and code blocks with real ones.
-5. Remove this guidance block when you are done.
+## About
 
-</details>
+<!-- Describe the problem this app solves and the value it delivers. Up to one short line per bullet. -->
 
-> **One-line value proposition** — what problem does this solve and who is it for?
+- **Capability** — a short, concrete description.
+- **Capability** — a short, concrete description.
+- **Who it's for** — the user this app serves.
 
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+## Tech Stack
 
----
+- SwiftUI, iOS 26, Swift 6 language mode
+- Xcode 26 / Swift 6.2 toolchain
+- XcodeGen for project generation
+- SwiftLint + SwiftFormat for linting and formatting
+- Node.js & pnpm for repository tooling (git hooks, commitlint, release)
 
-## 🎯 What Is This?
+## Prerequisites
 
-Two or three sentences describing the project:
+- macOS with **Xcode 26** (Swift 6.2 toolchain)
+- `brew install xcodegen swiftlint swiftformat`
+- Node.js & pnpm (repository tooling: git hooks, commitlint, release)
 
-- **🎯 Purpose**: what it does (not how)
-- **💡 Key benefit**: why someone should care
-- **✅ Status**: production-ready, experimental, or in development
-- **🔧 Use case**: when to use it
-
-## ⚡ Quick Start
-
-This project is a SwiftUI app built with Xcode 26 (iOS 26, Swift 6 language mode).
-The Xcode project is generated from `project.yml`.
+## Quick Start
 
 ```bash
 # Install repository tooling and hooks
@@ -45,18 +41,12 @@ open AppName.xcodeproj
 
 Build and run with Xcode (Cmd+R).
 
-## 📖 Usage
+## Usage
 
 Describe the app's main flows and where the entry point lives
 (`AppName/App/AppNameApp.swift` → `RootView.swift` → `Features/Home/HomeView.swift`).
 
-## 🏗️ Architecture
-
-Briefly describe the components and how they fit together. The starter is a thin
-`NavigationStack` root over a single SwiftUI view; add feature folders under
-`AppName/Features/` as it grows.
-
-## 🔧 Configuration
+## Configuration
 
 Build settings live in `project.yml`; per-configuration values live in
 `Config/*.xcconfig`, where `Debug.xcconfig`, `Staging.xcconfig` and
@@ -75,15 +65,45 @@ Values reach the app through `INFOPLIST_KEY_*` settings — `API_BASE_URL` becom
 Xcode generates it. For compile-time branching, use `#if DEBUG` (only the Debug
 configuration sets the `DEBUG` compilation condition).
 
-## 🧪 Development
+## Runbook
 
-```bash
-make lint     # swiftlint --strict + swiftformat --lint
-make format   # apply SwiftFormat
-make build    # xcodebuild build for the iOS Simulator
-make test     # xcodebuild test (unit + UI) on the iOS Simulator
+| Task                  | Command         |
+| --------------------- | --------------- |
+| Generate the project  | `make generate` |
+| Lint (as CI does)     | `make lint`     |
+| Auto-format           | `make format`   |
+| Build (iOS Simulator) | `make build`    |
+| Run tests             | `make test`     |
+| Remove generated files| `make clean`    |
+
+## Project Structure
+
+```
+.
+├── AppName/                  # SwiftUI app source
+│   ├── App/                  # @main entry point (AppNameApp) + root navigation (RootView)
+│   ├── Core/                 # cross-feature building blocks
+│   ├── Features/             # one folder per feature (Home)
+│   └── Resources/            # asset catalogs and bundled resources
+├── AppNameTests/             # unit tests (XCTest)
+├── AppNameUITests/           # UI tests (XCUITest)
+├── Config/                   # Debug / Staging / Release xcconfig
+├── project.yml               # XcodeGen spec — the .xcodeproj is generated from this
+├── Makefile                  # generate / lint / format / build / test
+└── docs/                     # API / architecture / deployment documentation
 ```
 
-## 📜 License
+## Documentation
 
-MIT License — see [LICENSE](LICENSE).
+- [Architecture Overview](docs/architecture/README.md)
+- [Deployment Guide](docs/deployment/README.md)
+- [API](docs/api/README.md)
+- [Contributing Guidelines](.github/CONTRIBUTING.md)
+
+## Contributing
+
+Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
