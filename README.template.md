@@ -67,14 +67,14 @@ configuration sets the `DEBUG` compilation condition).
 
 ## Runbook
 
-| Task                  | Command         |
-| --------------------- | --------------- |
-| Generate the project  | `make generate` |
-| Lint (as CI does)     | `make lint`     |
-| Auto-format           | `make format`   |
-| Build (iOS Simulator) | `make build`    |
-| Run tests             | `make test`     |
-| Remove generated files| `make clean`    |
+| Task                   | Command         |
+| ---------------------- | --------------- |
+| Generate the project   | `make generate` |
+| Lint (as CI does)      | `make lint`     |
+| Auto-format            | `make format`   |
+| Build (iOS Simulator)  | `make build`    |
+| Run tests              | `make test`     |
+| Remove generated files | `make clean`    |
 
 ## Project Structure
 
