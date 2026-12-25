@@ -1,6 +1,6 @@
 # iOS App Starter Kit
 
-[![License](https://img.shields.io/github/license/IQKV/foundation-ios-project-layout?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/github/license/IQKV/standard-ios-project-layout?style=flat-square)](LICENSE)
 
 Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. A bare-minimum app, an XcodeGen project spec, current Swift linting and formatting, and runbooks — with nothing to delete before you start building.
 
@@ -15,8 +15,8 @@ Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. 
 
 ## Template Usage
 
-1. Click **[Use this template](https://github.com/IQKV/foundation-ios-project-layout/generate)** to create your repository
-2. Run through [scaffolding.md](scaffolding.md) to replace the `foundation-ios-project-layout` and `AppName` tokens
+1. Click **[Use this template](https://github.com/IQKV/standard-ios-project-layout/generate)** to create your repository
+2. Run through [scaffolding.md](scaffolding.md) to replace the `standard-ios-project-layout` and `AppName` tokens
 3. Rewrite this `README.md` — use [README.template.md](README.template.md) as the target structure
 4. Delete `scaffolding.md` when you are done
 
@@ -38,7 +38,7 @@ Minimal, current SwiftUI starter for new iOS apps on the iQ Key Value platform. 
 
 ```bash
 # Clone the repository (or create one from the template)
-git clone https://github.com/IQKV/foundation-ios-project-layout.git my-ios-app
+git clone https://github.com/IQKV/standard-ios-project-layout.git my-ios-app
 cd my-ios-app
 
 # Install repository tooling (git hooks, commitlint, release)

@@ -1,7 +1,7 @@
 # Scaffolding a New Project from This Template
 
 Every token that must be replaced when creating a new project from
-`foundation-ios-project-layout`, and the files that reference it.
+`standard-ios-project-layout`, and the files that reference it.
 
 ---
 
@@ -9,12 +9,12 @@ Every token that must be replaced when creating a new project from
 
 The example column uses a hypothetical **acme-app** project.
 
-| Token                                 | Kind                                        | Example replacement |
-| ------------------------------------- | ------------------------------------------- | ------------------- |
-| `foundation-ios-project-layout`       | repository name                             | `acme-app`          |
-| `@iqkv/foundation-ios-project-layout` | package name                                | `@iqkv/acme-app`    |
-| `AppName`                             | Xcode target / Swift module / source folder | `AcmeApp`           |
-| `com.iqkv.AppName`                    | bundle identifier                           | `com.iqkv.acmeapp`  |
+| Token                               | Kind                                        | Example replacement |
+| ----------------------------------- | ------------------------------------------- | ------------------- |
+| `standard-ios-project-layout`       | repository name                             | `acme-app`          |
+| `@iqkv/standard-ios-project-layout` | package name                                | `@iqkv/acme-app`    |
+| `AppName`                           | Xcode target / Swift module / source folder | `AcmeApp`           |
+| `com.iqkv.AppName`                  | bundle identifier                           | `com.iqkv.acmeapp`  |
 
 `AppName` must be a valid Swift identifier (no hyphens), so it also renames the
 `AppName/` source folder, the `AppNameTests/` and `AppNameUITests/` test folders,
@@ -28,15 +28,15 @@ and the `AppName/App/AppNameApp.swift` entry point. The inner layout (`App/`,
 ### 1. Copy and rename the repository
 
 ```bash
-cp -r foundation-ios-project-layout acme-app
+cp -r standard-ios-project-layout acme-app
 cd acme-app
 ```
 
 ### 2. Global text replacement
 
 ```
-foundation-ios-project-layout         →  acme-app
-@iqkv/foundation-ios-project-layout   →  @iqkv/acme-app
+standard-ios-project-layout         →  acme-app
+@iqkv/standard-ios-project-layout   →  @iqkv/acme-app
 AppName                               →  AcmeApp
 com.iqkv.AppName                      →  com.iqkv.acmeapp
 ```
